@@ -1,0 +1,500 @@
+﻿@page
+@model TechStoreRazor.Pages.OrdersModel
+@{
+    ViewData["Title"] = "Đơn hàng của tôi - TechStore";
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <!-- Bootstrap 5 CSS + Icons + Google Fonts -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fc 0%, #eef2f8 100%);
+            min-height: 100vh;
+            padding: 2rem 0;
+        }
+
+        .orders-wrapper {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Header section */
+        .page-header {
+            background: linear-gradient(135deg, #0B2B40 0%, #1A4A5F 100%);
+            border-radius: 1.5rem;
+            padding: 1.8rem 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 12px 24px -8px rgba(0,0,0,0.1);
+        }
+
+            .page-header h2 {
+                margin: 0;
+                font-weight: 800;
+                letter-spacing: -0.3px;
+            }
+
+                .page-header h2 i {
+                    font-size: 1.8rem;
+                    vertical-align: middle;
+                }
+
+        /* Empty state */
+        .empty-state {
+            background: white;
+            border-radius: 2rem;
+            padding: 4rem 2rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .empty-icon {
+            font-size: 5rem;
+            color: #cbd5e1;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-shop-now {
+            background: linear-gradient(95deg, #0B2B40, #1f5e7a);
+            border: none;
+            padding: 0.75rem 2rem;
+            border-radius: 3rem;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+            .btn-shop-now:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            }
+
+        /* Order card modern */
+        .order-card {
+            background: white;
+            border-radius: 1.5rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            margin-bottom: 1.8rem;
+            overflow: hidden;
+            transition: all 0.2s ease;
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+
+            .order-card:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 20px 30px -12px rgba(0,0,0,0.12);
+            }
+
+        /* Card header */
+        .order-header {
+            background: #fafcff;
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #edf2f7;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .order-id {
+            font-weight: 800;
+            color: #0B2B40;
+            font-size: 1rem;
+        }
+
+            .order-id i {
+                color: #ffb347;
+                margin-right: 0.5rem;
+            }
+
+        .order-date {
+            background: #f1f5f9;
+            padding: 0.3rem 0.8rem;
+            border-radius: 2rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* Product item */
+        .product-item-order {
+            transition: background 0.2s;
+            padding: 0.75rem 0;
+        }
+
+            .product-item-order:not(:last-child) {
+                border-bottom: 1px solid #edf2f7;
+            }
+
+        .product-img-order {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 1rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+
+        .product-name-order {
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        /* Status badges */
+        .status-badge {
+            padding: 0.4rem 1rem;
+            border-radius: 3rem;
+            font-weight: 600;
+            font-size: 0.8rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .status-pending {
+            background: #fef3c7;
+            color: #d97706;
+        }
+
+        .status-processing {
+            background: #dbeafe;
+            color: #2563eb;
+        }
+
+        .status-shipped {
+            background: #e0e7ff;
+            color: #4338ca;
+        }
+
+        .status-delivered {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+
+        .status-cancelled {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        /* Total area */
+        .order-footer {
+            background: #f8fafc;
+            padding: 1rem 1.5rem;
+            border-top: 1px solid #edf2f7;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .total-label {
+            font-weight: 600;
+            color: #475569;
+        }
+
+        .total-amount {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #dc2626;
+        }
+
+        .btn-detail {
+            background: white;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 2rem;
+            padding: 0.5rem 1.2rem;
+            font-weight: 600;
+            transition: all 0.2s;
+            color: #0B2B40;
+            text-decoration: none;
+        }
+
+            .btn-detail:hover {
+                background: #0B2B40;
+                border-color: #0B2B40;
+                color: white;
+                transform: translateY(-2px);
+            }
+
+        /* Progress tracker (timeline) */
+        .order-timeline {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 1rem 0;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .timeline-step {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.75rem;
+            color: #94a3b8;
+        }
+
+            .timeline-step.active {
+                color: #16a34a;
+                font-weight: 600;
+            }
+
+            .timeline-step.completed {
+                color: #0B2B40;
+            }
+
+        .step-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #e2e8f0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+        }
+
+        .timeline-step.active .step-icon {
+            background: #16a34a;
+            color: white;
+        }
+
+        .timeline-step.completed .step-icon {
+            background: #0B2B40;
+            color: white;
+        }
+
+        @@media (max-width: 768px) {
+            .order-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .order-footer {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .product-item-order .d-flex {
+                flex-wrap: wrap;
+            }
+
+            .product-img-order {
+                width: 60px;
+                height: 60px;
+            }
+
+            .order-timeline {
+                justify-content: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="orders-wrapper">
+        <!-- Page header with gradient -->
+        <div class="page-header">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                <div>
+                    <h2 class="text-white">
+                        <i class="bi bi-box-seam-fill me-2"></i> Đơn hàng của tôi
+                    </h2>
+                    <p class="text-white-50 mt-2 mb-0 small">Theo dõi trạng thái và lịch sử mua sắm</p>
+                </div>
+                <a asp-page="/Shop" class="btn btn-light rounded-pill px-4">
+                    <i class="bi bi-cart-plus me-1"></i> Tiếp tục mua sắm
+                </a>
+            </div>
+        </div>
+
+        @if (!Model.Items.Any())
+        {
+            <!-- Empty state design -->
+            <div class="empty-state">
+                <div class="empty-icon">
+                    <i class="bi bi-receipt"></i>
+                </div>
+                <h4 class="fw-bold mb-3">Chưa có đơn hàng nào</h4>
+                <p class="text-muted mb-4">Bạn chưa đặt sản phẩm nào. Hãy khám phá các thiết bị công nghệ hot nhất ngay!</p>
+                <a asp-page="/Shop" class="btn btn-shop-now text-white">
+                    <i class="bi bi-grid-3x3-gap-fill me-2"></i> Khám phá sản phẩm
+                </a>
+            </div>
+        }
+        else
+        {
+            <!-- Loop through orders -->
+            @foreach (var order in Model.Items)
+            {
+                <!-- Determine status class for badge -->
+                string statusClass = "status-pending";
+                string statusText = "Chờ xử lý";
+                string timelineStatus = "pending";
+
+                switch (order.TrangThai?.ToLower())
+                {
+                    case "chờ xử lý":
+                    case "pending":
+                        statusClass = "status-pending";
+                        statusText = "⏳ Chờ xử lý";
+                        timelineStatus = "pending";
+                        break;
+                    case "đang xử lý":
+                    case "processing":
+                        statusClass = "status-processing";
+                        statusText = "🔄 Đang xử lý";
+                        timelineStatus = "processing";
+                        break;
+                    case "đang giao":
+                    case "shipped":
+                        statusClass = "status-shipped";
+                        statusText = "🚚 Đang giao hàng";
+                        timelineStatus = "shipped";
+                        break;
+                    case "giao thành công":
+                    case "delivered":
+                        statusClass = "status-delivered";
+                        statusText = "✅ Giao thành công";
+                        timelineStatus = "delivered";
+                        break;
+                    case "đã hủy":
+                    case "cancelled":
+                        statusClass = "status-cancelled";
+                        statusText = "❌ Đã hủy";
+                        timelineStatus = "cancelled";
+                        break;
+                    default:
+                        statusClass = "status-pending";
+                        statusText = order.TrangThai ?? "Chờ xử lý";
+                        break;
+                }
+
+                <div class="order-card">
+                    <!-- Header: order id + date + status badge -->
+                    <div class="order-header">
+                        <div class="d-flex align-items-center gap-3 flex-wrap">
+                            <div class="order-id">
+                                <i class="bi bi-hash"></i> #@order.MaDH
+                            </div>
+                            <div class="order-date">
+                                <i class="bi bi-calendar3"></i> @order.NgayDat.ToString("dd/MM/yyyy HH:mm")
+                            </div>
+                        </div>
+                        <div>
+                            <span class="status-badge @statusClass">
+                                @statusText
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="card-body p-4">
+                        <!-- Order timeline tracker (modern visual) -->
+                        @if (timelineStatus != "cancelled")
+                        {
+                            <div class="order-timeline mb-4">
+                                <div class="timeline-step @(timelineStatus == "pending" || timelineStatus == "processing" || timelineStatus == "shipped" || timelineStatus == "delivered" ? "completed" : "")">
+                                    <span class="step-icon"><i class="bi bi-check-lg"></i></span>
+                                    <span>Đặt hàng</span>
+                                </div>
+                                <div class="timeline-step @(timelineStatus == "processing" || timelineStatus == "shipped" || timelineStatus == "delivered" ? "completed" : "") @(timelineStatus == "processing" ? "active" : "")">
+                                    <span class="step-icon"><i class="bi bi-gear"></i></span>
+                                    <span>Xử lý</span>
+                                </div>
+                                <div class="timeline-step @(timelineStatus == "shipped" || timelineStatus == "delivered" ? "completed" : "") @(timelineStatus == "shipped" ? "active" : "")">
+                                    <span class="step-icon"><i class="bi bi-truck"></i></span>
+                                    <span>Vận chuyển</span>
+                                </div>
+                                <div class="timeline-step @(timelineStatus == "delivered" ? "completed active" : "")">
+                                    <span class="step-icon"><i class="bi bi-check2-circle"></i></span>
+                                    <span>Hoàn thành</span>
+                                </div>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="alert alert-light border-0 bg-light rounded-3 mb-3">
+                                <i class="bi bi-x-circle-fill text-danger me-2"></i> Đơn hàng đã bị hủy.
+                            </div>
+                        }
+
+                        <!-- Product list -->
+                        @if (Model.OrderDetailsMap.ContainsKey(order.MaDH))
+                        {
+                            <div class="products-list">
+                                @foreach (var item in Model.OrderDetailsMap[order.MaDH])
+                                {
+                                    <div class="product-item-order d-flex align-items-start gap-3">
+                                        <img src="@item.HinhAnh"
+                                             alt="@item.TenSP"
+                                             class="product-img-order"
+                                             onerror="this.src='https://placehold.co/400x400?text=No+Image'" />
+                                        <div class="flex-grow-1">
+                                            <div class="product-name-order">@item.TenSP</div>
+                                            <div class="d-flex flex-wrap gap-3 mt-1">
+                                                <span class="text-muted small"><i class="bi bi-calculator"></i> Số lượng: @item.SoLuong</span>
+                                                <span class="text-muted small"><i class="bi bi-tag"></i> Đơn giá: @item.DonGia.ToString("N0") ₫</span>
+                                            </div>
+                                        </div>
+                                        <div class="text-end">
+                                            <div class="fw-bold text-danger">@item.ThanhTien.ToString("N0") ₫</div>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        }
+                    </div>
+
+                    <!-- Footer: total + actions -->
+                    <div class="order-footer">
+                        <div>
+                            <span class="total-label">Tổng giá trị đơn hàng:</span>
+                            <span class="total-amount ms-2">@order.TongTien.ToString("N0") ₫</span>
+                        </div>
+                        <div>
+                            <a asp-page="/OrderDetail" asp-route-id="@order.MaDH" class="btn-detail">
+                                <i class="bi bi-eye me-1"></i> Xem chi tiết riêng
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+
+            <!-- Optional: order summary info note -->
+            <div class="alert alert-light border-0 bg-white shadow-sm rounded-4 mt-3 text-center">
+                <i class="bi bi-info-circle-fill text-primary me-2"></i>
+                Nếu bạn có thắc mắc về đơn hàng, vui lòng liên hệ hotline <strong class="text-dark">1900 1234</strong> hoặc chat trực tiếp.
+            </div>
+        }
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Additional animation for order cards -->
+    <script>
+        // Add a tiny fade-in effect for cards
+        const cards = document.querySelectorAll('.order-card');
+        cards.forEach((card, idx) => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(10px)';
+            card.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+            setTimeout(() => {
+                card.style.opacity = '1';
+                card.style.transform = 'translateY(0)';
+            }, idx * 80);
+        });
+    </script>
+</body>
+</html>

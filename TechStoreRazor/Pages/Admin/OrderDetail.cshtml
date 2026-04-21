@@ -1,0 +1,37 @@
+﻿@page "{id}"
+@model TechStoreRazor.Pages.Admin.OrderDetailModel
+@{
+    Layout = "/Pages/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Chi tiết đơn hàng";
+}
+
+<h2 class="mb-4">Chi tiết đơn hàng #@Model.MaDH</h2>
+
+<div class="bg-white p-4 rounded shadow-sm">
+    @foreach (var item in Model.Items)
+    {
+        <div class="d-flex align-items-center mb-3 pb-3 border-bottom">
+            <img src="@item.HinhAnh"
+                 alt="@item.TenSP"
+                 style="width:90px; height:90px; object-fit:cover;"
+                 class="rounded me-3" />
+
+            <div class="flex-grow-1">
+                <div class="fw-bold">@item.TenSP</div>
+                <div class="text-muted">Số lượng: @item.SoLuong</div>
+                <div class="text-muted">Đơn giá: @item.DonGia.ToString("N0") VNĐ</div>
+            </div>
+
+            <div class="text-danger fw-bold">
+                @item.ThanhTien.ToString("N0") VNĐ
+            </div>
+        </div>
+    }
+
+    <div class="text-end mt-4">
+        <h4>
+            Tổng cộng:
+            <span class="text-danger">@Model.Total.ToString("N0") VNĐ</span>
+        </h4>
+    </div>
+</div>

@@ -1,0 +1,260 @@
+﻿@page
+@model TechStoreRazor.Pages.Admin.ProductsModel
+@{
+    Layout = "/Pages/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Quản lý sản phẩm";
+}
+
+<style>
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 24px;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+        .page-header h2 {
+            font-size: 24px;
+            font-weight: 600;
+            color: #1a1a2e;
+            margin: 0;
+        }
+
+    .btn-add {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 14px;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+        .btn-add:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+            color: white;
+        }
+
+    .table-container {
+        background: white;
+        border-radius: 20px;
+        overflow-x: auto;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .data-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 800px;
+    }
+
+        .data-table thead {
+            background: linear-gradient(135deg, #f8f9fa 0%, #f1f3f5 100%);
+        }
+
+        .data-table th {
+            padding: 16px 20px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 14px;
+            color: #495057;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .data-table td {
+            padding: 14px 20px;
+            font-size: 14px;
+            color: #212529;
+            border-bottom: 1px solid #f0f2f5;
+        }
+
+        .data-table tbody tr {
+            transition: all 0.2s ease;
+        }
+
+            .data-table tbody tr:hover {
+                background: #f8f9fa;
+            }
+
+            .data-table tbody tr:last-child td {
+                border-bottom: none;
+            }
+
+    .badge-id {
+        background: #e9ecef;
+        color: #495057;
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 500;
+        display: inline-block;
+    }
+
+    .price {
+        font-weight: 700;
+        color: #2e7d32;
+    }
+
+    .stock {
+        font-weight: 600;
+    }
+
+    .stock-low {
+        color: #dc3545;
+        background: #ffe5e5;
+        padding: 4px 8px;
+        border-radius: 12px;
+        display: inline-block;
+        font-size: 12px;
+    }
+
+    .stock-normal {
+        color: #2e7d32;
+        background: #e8f5e9;
+        padding: 4px 8px;
+        border-radius: 12px;
+        display: inline-block;
+        font-size: 12px;
+    }
+
+    .btn-edit {
+        background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
+        color: white;
+        border: none;
+        padding: 6px 14px;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+        .btn-edit:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(255, 152, 0, 0.3);
+            color: white;
+        }
+
+    .empty-row td {
+        padding: 60px 20px;
+        text-align: center;
+        color: #6c757d;
+    }
+
+    .empty-icon {
+        font-size: 48px;
+        margin-bottom: 16px;
+        opacity: 0.5;
+    }
+
+    @@media (max-width: 768px) {
+        .data-table th, .data-table td {
+            padding: 12px 16px;
+        }
+
+        .page-header h2 {
+            font-size: 20px;
+        }
+
+        .btn-add {
+            padding: 8px 16px;
+            font-size: 13px;
+        }
+    }
+</style>
+
+<div class="page-header">
+    <h2>
+        <i class="fas fa-box me-2" style="color: #6c63ff;"></i>
+        Quản lý sản phẩm
+    </h2>
+    <a asp-page="/Admin/ProductCreate" class="btn-add">
+        <i class="fas fa-plus"></i>
+        Thêm sản phẩm
+    </a>
+</div>
+
+<div class="table-container">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Mã</th>
+                <th>Tên sản phẩm</th>
+                <th>Giá</th>
+                <th>Tồn kho</th>
+                <th>Thương hiệu</th>
+                <th>Danh mục</th>
+                <th>Nhà cung cấp</th>
+                <th>Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Items != null && Model.Items.Any())
+            {
+                @foreach (var item in Model.Items)
+                {
+                    <tr>
+                        <td>
+                            <span class="badge-id">#@item.MaSP</span>
+                        </td>
+                        <td>
+                            <strong>@item.TenSP</strong>
+                        </td>
+                        <td>
+                            <span class="price">@item.Gia.ToString("N0")₫</span>
+                        </td>
+                        <td>
+                            @if (item.SoLuongTon <= 5)
+                            {
+                                <span class="stock-low">
+                                    <i class="fas fa-exclamation-triangle me-1"></i>@item.SoLuongTon
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="stock-normal">
+                                    <i class="fas fa-check-circle me-1"></i>@item.SoLuongTon
+                                </span>
+                            }
+                        </td>
+                        <td>@item.ThuongHieu</td>
+                        <td>@item.TenDanhMuc</td>
+                        <td>@item.TenNCC</td>
+                        <td>
+                            <a asp-page="/Admin/ProductEdit" asp-route-id="@item.MaSP" class="btn-edit">
+                                <i class="fas fa-edit"></i>
+                                Sửa
+                            </a>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr class="empty-row">
+                    <td colspan="8">
+                        <div class="empty-icon">
+                            <i class="fas fa-box-open"></i>
+                        </div>
+                        <div>Chưa có sản phẩm nào</div>
+                        <small>Nhấn "Thêm sản phẩm" để tạo mới</small>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

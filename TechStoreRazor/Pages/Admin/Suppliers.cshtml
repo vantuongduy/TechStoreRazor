@@ -1,0 +1,285 @@
+﻿@page
+@model TechStoreRazor.Pages.Admin.SuppliersModel
+@{
+    Layout = "/Pages/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Quản lý nhà cung cấp";
+}
+
+<style>
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 24px;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+        .page-header h2 {
+            font-size: 24px;
+            font-weight: 600;
+            color: #1a1a2e;
+            margin: 0;
+        }
+
+    .btn-add {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 14px;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+        .btn-add:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+            color: white;
+        }
+
+    .table-container {
+        background: white;
+        border-radius: 20px;
+        overflow-x: auto;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .data-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 600px;
+    }
+
+        .data-table thead {
+            background: linear-gradient(135deg, #f8f9fa 0%, #f1f3f5 100%);
+        }
+
+        .data-table th {
+            padding: 16px 20px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 14px;
+            color: #495057;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .data-table td {
+            padding: 14px 20px;
+            font-size: 14px;
+            color: #212529;
+            border-bottom: 1px solid #f0f2f5;
+        }
+
+        .data-table tbody tr {
+            transition: all 0.2s ease;
+        }
+
+            .data-table tbody tr:hover {
+                background: #f8f9fa;
+            }
+
+            .data-table tbody tr:last-child td {
+                border-bottom: none;
+            }
+
+    .badge-id {
+        background: #e9ecef;
+        color: #495057;
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 500;
+        display: inline-block;
+    }
+
+    .contact-info {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .contact-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 13px;
+    }
+
+        .contact-item i {
+            color: #6c63ff;
+            width: 16px;
+        }
+
+    .action-buttons {
+        display: flex;
+        gap: 8px;
+    }
+
+    .btn-edit, .btn-delete {
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 6px;
+        border-radius: 8px;
+        transition: all 0.2s ease;
+        font-size: 14px;
+    }
+
+    .btn-edit {
+        color: #ff9800;
+    }
+
+        .btn-edit:hover {
+            background: rgba(255, 152, 0, 0.1);
+            transform: scale(1.1);
+        }
+
+    .btn-delete {
+        color: #dc3545;
+    }
+
+        .btn-delete:hover {
+            background: rgba(220, 53, 69, 0.1);
+            transform: scale(1.1);
+        }
+
+    .empty-row td {
+        padding: 60px 20px;
+        text-align: center;
+        color: #6c757d;
+    }
+
+    .empty-icon {
+        font-size: 48px;
+        margin-bottom: 16px;
+        opacity: 0.5;
+    }
+
+    @@media (max-width: 768px) {
+        .data-table th, .data-table td {
+            padding: 12px 16px;
+        }
+
+        .page-header h2 {
+            font-size: 20px;
+        }
+
+        .btn-add {
+            padding: 8px 16px;
+            font-size: 13px;
+        }
+    }
+</style>
+
+<div class="page-header">
+    <h2>
+        <i class="fas fa-truck me-2" style="color: #6c63ff;"></i>
+        Quản lý nhà cung cấp
+    </h2>
+    <button class="btn-add" onclick="showAddModal()">
+        <i class="fas fa-plus"></i>
+        Thêm nhà cung cấp
+    </button>
+</div>
+
+<div class="table-container">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Mã</th>
+                <th>Tên nhà cung cấp</th>
+                <th>Số điện thoại</th>
+                <th>Địa chỉ</th>
+                <th style="width: 80px;">Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Items != null && Model.Items.Any())
+            {
+                @foreach (var item in Model.Items)
+                {
+                    <tr>
+                        <td>
+                            <span class="badge-id">#@item.MaNCC</span>
+                        </td>
+                        <td>
+                            <strong>@item.TenNCC</strong>
+                        </td>
+                        <td>
+                            <div class="contact-info">
+                                <span class="contact-item">
+                                    <i class="fas fa-phone"></i>
+                                    @item.SDT
+                                </span>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="contact-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                @item.DiaChi
+                            </span>
+                        </td>
+                        <td class="action-buttons">
+                            <button class="btn-edit" onclick="editSupplier(@item.MaNCC, '@item.TenNCC', '@item.SDT', '@item.DiaChi')" title="Sửa">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn-delete" onclick="deleteSupplier(@item.MaNCC)" title="Xóa">
+                                <i class="fas fa-trash-alt"></i>
+                            </button>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr class="empty-row">
+                    <td colspan="5">
+                        <div class="empty-icon">
+                            <i class="fas fa-truck"></i>
+                        </div>
+                        <div>Chưa có nhà cung cấp nào</div>
+                        <small>Nhấn "Thêm nhà cung cấp" để tạo mới</small>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<script>
+    function showAddModal() {
+        const ten = prompt('Nhập tên nhà cung cấp:');
+        if (!ten || !ten.trim()) return;
+
+        const sdt = prompt('Nhập số điện thoại:');
+        const diaChi = prompt('Nhập địa chỉ:');
+
+        if (ten && ten.trim()) {
+            window.location.href = `?handler=Add&ten=${encodeURIComponent(ten)}&sdt=${encodeURIComponent(sdt || '')}&diaChi=${encodeURIComponent(diaChi || '')}`;
+        }
+    }
+
+    function editSupplier(id, currentName, currentPhone, currentAddress) {
+        const newName = prompt('Sửa tên nhà cung cấp:', currentName);
+        if (!newName || !newName.trim()) return;
+
+        const newPhone = prompt('Sửa số điện thoại:', currentPhone);
+        const newAddress = prompt('Sửa địa chỉ:', currentAddress);
+
+        window.location.href = `?handler=Edit&id=${id}&ten=${encodeURIComponent(newName)}&sdt=${encodeURIComponent(newPhone || '')}&diaChi=${encodeURIComponent(newAddress || '')}`;
+    }
+
+    function deleteSupplier(id) {
+        if (confirm('Bạn có chắc chắn muốn xóa nhà cung cấp này?\nSản phẩm liên quan sẽ bị ảnh hưởng!')) {
+            window.location.href = `?handler=Delete&id=${id}`;
+        }
+    }
+</script>

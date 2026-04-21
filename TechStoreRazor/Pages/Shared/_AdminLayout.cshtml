@@ -1,0 +1,395 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"] - Admin TechStore</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/admin.css" />
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f5f7fb;
+            overflow-x: hidden;
+        }
+
+        /* Admin Wrapper */
+        .admin-wrapper {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Styles */
+        .admin-sidebar {
+            width: 280px;
+            background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            padding: 28px 20px;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            transition: all 0.3s ease;
+            box-shadow: 4px 0 20px rgba(0, 0, 0, 0.08);
+            z-index: 100;
+        }
+
+            .admin-sidebar::-webkit-scrollbar {
+                width: 4px;
+            }
+
+            .admin-sidebar::-webkit-scrollbar-track {
+                background: rgba(255, 255, 255, 0.1);
+            }
+
+            .admin-sidebar::-webkit-scrollbar-thumb {
+                background: rgba(255, 255, 255, 0.3);
+                border-radius: 10px;
+            }
+
+            /* Logo/Header */
+            .admin-sidebar h3 {
+                font-size: 22px;
+                font-weight: 700;
+                margin-bottom: 32px;
+                padding-bottom: 20px;
+                border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                letter-spacing: -0.3px;
+            }
+
+                .admin-sidebar h3::before {
+                    content: '\f1f9';
+                    font-family: 'Font Awesome 6 Free';
+                    font-weight: 900;
+                    font-size: 24px;
+                    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                    -webkit-background-clip: text;
+                    -webkit-text-fill-color: transparent;
+                    background-clip: text;
+                }
+
+            /* Sidebar Links */
+            .admin-sidebar a {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                padding: 12px 16px;
+                margin-bottom: 8px;
+                color: rgba(255, 255, 255, 0.7);
+                text-decoration: none;
+                border-radius: 12px;
+                transition: all 0.3s ease;
+                font-size: 14px;
+                font-weight: 500;
+                position: relative;
+                overflow: hidden;
+            }
+
+                .admin-sidebar a::before {
+                    content: '';
+                    position: absolute;
+                    left: 0;
+                    top: 0;
+                    width: 0;
+                    height: 100%;
+                    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                    transition: width 0.3s ease;
+                    z-index: -1;
+                }
+
+                .admin-sidebar a:hover::before,
+                .admin-sidebar a.active::before {
+                    width: 100%;
+                }
+
+                .admin-sidebar a:hover,
+                .admin-sidebar a.active {
+                    color: white;
+                    transform: translateX(4px);
+                }
+
+                .admin-sidebar a i {
+                    width: 20px;
+                    font-size: 16px;
+                    transition: all 0.3s ease;
+                }
+
+                .admin-sidebar a:hover i {
+                    transform: scale(1.1);
+                }
+
+        /* Content Area */
+        .admin-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 24px 32px;
+            min-height: 100vh;
+            background: #f5f7fb;
+            transition: all 0.3s ease;
+        }
+
+        /* Top Bar (optional) */
+        .admin-topbar {
+            background: white;
+            border-radius: 16px;
+            padding: 16px 24px;
+            margin-bottom: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .page-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #1a1a2e;
+            margin: 0;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+            .user-avatar:hover {
+                transform: scale(1.05);
+            }
+
+        /* Mobile Toggle Button */
+        .mobile-toggle {
+            display: none;
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1001;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+            transition: all 0.3s ease;
+        }
+
+            .mobile-toggle:hover {
+                transform: scale(1.05);
+            }
+
+        /* Overlay for mobile */
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 99;
+        }
+
+        /* Responsive */
+        @@media (max-width: 768px) {
+            .admin-sidebar {
+                transform: translateX(-100%);
+                width: 280px;
+            }
+
+                .admin-sidebar.mobile-open {
+                    transform: translateX(0);
+                }
+
+            .admin-content {
+                margin-left: 0;
+                padding: 20px 16px;
+            }
+
+            .mobile-toggle {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .sidebar-overlay.active {
+                display: block;
+            }
+
+            .admin-topbar {
+                margin-top: 50px;
+            }
+        }
+
+        /* Animation */
+        @@keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .admin-content {
+            animation: fadeIn 0.4s ease;
+        }
+
+        /* Active link detection */
+        .admin-sidebar a.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <!-- Mobile Toggle Button -->
+    <button class="mobile-toggle" id="mobileToggle" onclick="toggleMobileSidebar()">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Overlay for mobile -->
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeMobileSidebar()"></div>
+
+    <div class="admin-wrapper">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar" id="adminSidebar">
+            <h3>Admin Panel</h3>
+            <a asp-page="/Admin/Dashboard" class="@(ViewContext.RouteData.Values["page"]?.ToString() == "/Admin/Dashboard" ? "active" : "")">
+                <i class="fas fa-chart-line"></i>
+                <span>Dashboard</span>
+            </a>
+            <a asp-page="/Admin/Products" class="@(ViewContext.RouteData.Values["page"]?.ToString() == "/Admin/Products" ? "active" : "")">
+                <i class="fas fa-box"></i>
+                <span>Sản phẩm</span>
+            </a>
+            <a asp-page="/Admin/Categories" class="@(ViewContext.RouteData.Values["page"]?.ToString() == "/Admin/Categories" ? "active" : "")">
+                <i class="fas fa-tags"></i>
+                <span>Danh mục</span>
+            </a>
+            <a asp-page="/Admin/Suppliers" class="@(ViewContext.RouteData.Values["page"]?.ToString() == "/Admin/Suppliers" ? "active" : "")">
+                <i class="fas fa-truck"></i>
+                <span>Nhà cung cấp</span>
+            </a>
+            <a asp-page="/Admin/Customers" class="@(ViewContext.RouteData.Values["page"]?.ToString() == "/Admin/Customers" ? "active" : "")">
+                <i class="fas fa-users"></i>
+                <span>Khách hàng</span>
+            </a>
+            <a asp-page="/Admin/Orders" class="@(ViewContext.RouteData.Values["page"]?.ToString() == "/Admin/Orders" ? "active" : "")">
+                <i class="fas fa-shopping-cart"></i>
+                <span>Đơn hàng</span>
+            </a>
+            <a asp-page="/Admin/Reports" class="@(ViewContext.RouteData.Values["page"]?.ToString() == "/Admin/Reports" ? "active" : "")">
+                <i class="fas fa-chart-bar"></i>
+                <span>Báo cáo</span>
+            </a>
+            <a asp-page="/Admin/Reviews" class="@(ViewContext.RouteData.Values["page"]?.ToString() == "/Admin/Reviews" ? "active" : "")">
+                <i class="fas fa-star"></i>
+                <span>Đánh giá</span>
+            </a>
+        </aside>
+
+        <!-- Content Area -->
+        <section class="admin-content">
+            <!-- Optional Top Bar -->
+            <div class="admin-topbar">
+                <div class="page-title">
+                    <i class="fas fa-@(ViewContext.RouteData.Values["page"]?.ToString()?.Replace("/Admin/", "").ToLower() ?? "dashboard") me-2" style="color: #6c63ff;"></i>
+                    @ViewData["Title"]
+                </div>
+                <div class="user-info">
+                    <span style="font-size: 14px; color: #6c757d;">Xin chào, Admin</span>
+                    <div class="user-avatar" onclick="logout()">
+                        <i class="fas fa-user"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            @RenderBody()
+        </section>
+    </div>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/all.min.js"></script>
+
+    <script>
+        // Mobile sidebar toggle
+        function toggleMobileSidebar() {
+            const sidebar = document.getElementById('adminSidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            sidebar.classList.toggle('mobile-open');
+            overlay.classList.toggle('active');
+            document.body.style.overflow = sidebar.classList.contains('mobile-open') ? 'hidden' : '';
+        }
+
+        function closeMobileSidebar() {
+            const sidebar = document.getElementById('adminSidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            sidebar.classList.remove('mobile-open');
+            overlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Close sidebar on window resize (if screen becomes desktop)
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 768) {
+                closeMobileSidebar();
+            }
+        });
+
+        // Simple logout function
+        function logout() {
+            if (confirm('Bạn có muốn đăng xuất không?')) {
+                window.location.href = '/Logout';
+            }
+        }
+
+        // Add active class to current page link
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentPage = window.location.pathname;
+            const links = document.querySelectorAll('.admin-sidebar a');
+
+            links.forEach(link => {
+                const href = link.getAttribute('href');
+                if (href && currentPage.includes(href)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

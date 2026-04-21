@@ -1,0 +1,535 @@
+﻿@page
+@model TechStoreRazor.Pages.Admin.DashboardModel
+@{
+    Layout = "/Pages/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Dashboard";
+}
+
+<style>
+    /* Dashboard Container */
+    .dashboard-container {
+        padding: 20px 0;
+    }
+
+    /* Page Header */
+    .page-header {
+        margin-bottom: 32px;
+    }
+
+        .page-header h2 {
+            font-size: 28px;
+            font-weight: 600;
+            color: #1a1a2e;
+            margin: 0;
+            letter-spacing: -0.3px;
+        }
+
+    /* Stats Grid */
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 24px;
+        margin-bottom: 40px;
+    }
+
+    /* Stat Card */
+    .stat-card {
+        background: white;
+        border-radius: 20px;
+        padding: 24px;
+        transition: all 0.3s ease;
+        border: 1px solid rgba(0, 0, 0, 0.05);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.1);
+            border-color: rgba(0, 0, 0, 0.08);
+        }
+
+    /* Card Header */
+    .stat-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 16px;
+    }
+
+    .stat-title {
+        font-size: 14px;
+        font-weight: 500;
+        color: #6c757d;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin: 0;
+    }
+
+    .stat-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+    }
+
+    /* Icon Colors */
+    .icon-revenue {
+        background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+        color: #2e7d32;
+    }
+
+    .icon-product {
+        background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+        color: #1565c0;
+    }
+
+    .icon-order {
+        background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+        color: #e65100;
+    }
+
+    .icon-customer {
+        background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%);
+        color: #6a1b9a;
+    }
+
+    /* Stat Value */
+    .stat-value {
+        font-size: 32px;
+        font-weight: 700;
+        color: #1a1a2e;
+        margin-bottom: 8px;
+        line-height: 1.2;
+    }
+
+        .stat-value.revenue {
+            color: #2e7d32;
+        }
+
+    /* Stat Trend */
+    .stat-trend {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 13px;
+        font-weight: 500;
+        padding: 4px 10px;
+        border-radius: 20px;
+        background: #f8f9fa;
+    }
+
+    .trend-up {
+        color: #2e7d32;
+    }
+
+    .trend-down {
+        color: #c62828;
+    }
+
+    .trend-neutral {
+        color: #6c757d;
+    }
+
+    /* Recent Activity Section */
+    .activity-section {
+        margin-top: 32px;
+    }
+
+    .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+        .section-header h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1a1a2e;
+            margin: 0;
+        }
+
+    .section-link {
+        font-size: 14px;
+        color: #6c63ff;
+        text-decoration: none;
+        font-weight: 500;
+        transition: all 0.3s ease;
+    }
+
+        .section-link:hover {
+            color: #5a52d5;
+            text-decoration: underline;
+        }
+
+    /* Activity Cards */
+    .activity-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 24px;
+    }
+
+    .activity-card {
+        background: white;
+        border-radius: 16px;
+        padding: 20px;
+        border: 1px solid rgba(0, 0, 0, 0.05);
+        transition: all 0.3s ease;
+    }
+
+        .activity-card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+    .activity-title {
+        font-size: 14px;
+        font-weight: 600;
+        color: #6c757d;
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .activity-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .activity-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 0;
+        border-bottom: 1px solid #f0f2f5;
+    }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+    .activity-info {
+        flex: 1;
+    }
+
+    .activity-name {
+        font-size: 14px;
+        font-weight: 500;
+        color: #1a1a2e;
+        margin-bottom: 4px;
+    }
+
+    .activity-date {
+        font-size: 12px;
+        color: #adb5bd;
+    }
+
+    .activity-amount {
+        font-size: 14px;
+        font-weight: 600;
+        color: #2e7d32;
+    }
+
+    /* Quick Actions */
+    .quick-actions {
+        display: flex;
+        gap: 12px;
+        margin-top: 32px;
+        flex-wrap: wrap;
+    }
+
+    .action-btn {
+        padding: 10px 20px;
+        background: white;
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        border-radius: 12px;
+        color: #1a1a2e;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+        .action-btn:hover {
+            background: #f8f9fa;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        }
+
+    /* Loading State */
+    .loading {
+        opacity: 0.6;
+        pointer-events: none;
+    }
+
+    /* Responsive */
+    @@media (max-width: 768px) {
+        .dashboard-container {
+            padding: 12px 0;
+        }
+
+        .stats-grid {
+            gap: 16px;
+        }
+
+        .stat-card {
+            padding: 18px;
+        }
+
+        .stat-value {
+            font-size: 24px;
+        }
+
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            font-size: 20px;
+        }
+
+        .activity-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .quick-actions {
+            justify-content: center;
+        }
+    }
+
+    /* Smooth Animations */
+    @@keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .stat-card {
+        animation: fadeInUp 0.4s ease backwards;
+    }
+
+        .stat-card:nth-child(1) {
+            animation-delay: 0.05s;
+        }
+
+        .stat-card:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+
+        .stat-card:nth-child(3) {
+            animation-delay: 0.15s;
+        }
+
+        .stat-card:nth-child(4) {
+            animation-delay: 0.2s;
+        }
+</style>
+
+<div class="dashboard-container">
+    <!-- Page Header -->
+    <div class="page-header">
+        <h2>
+            <i class="fas fa-chart-line me-2" style="color: #6c63ff;"></i>
+            Tổng quan hệ thống
+        </h2>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="stats-grid">
+        <!-- Revenue Card -->
+        <div class="stat-card">
+            <div class="stat-header">
+                <h6 class="stat-title">Doanh thu</h6>
+                <div class="stat-icon icon-revenue">
+                    <i class="fas fa-chart-simple"></i>
+                </div>
+            </div>
+            <div class="stat-value revenue">
+                @Model.Stats.TongDoanhThu.ToString("N0")₫
+            </div>
+            <div class="stat-trend trend-up">
+                <i class="fas fa-arrow-up"></i>
+                <span>+12.5%</span>
+            </div>
+        </div>
+
+        <!-- Products Card -->
+        <div class="stat-card">
+            <div class="stat-header">
+                <h6 class="stat-title">Sản phẩm</h6>
+                <div class="stat-icon icon-product">
+                    <i class="fas fa-box"></i>
+                </div>
+            </div>
+            <div class="stat-value">
+                @Model.Stats.TongSanPham
+            </div>
+            <div class="stat-trend trend-neutral">
+                <i class="fas fa-circle"></i>
+                <span>Đang kinh doanh</span>
+            </div>
+        </div>
+
+        <!-- Orders Card -->
+        <div class="stat-card">
+            <div class="stat-header">
+                <h6 class="stat-title">Đơn hàng</h6>
+                <div class="stat-icon icon-order">
+                    <i class="fas fa-shopping-cart"></i>
+                </div>
+            </div>
+            <div class="stat-value">
+                @Model.Stats.TongDonHang
+            </div>
+            <div class="stat-trend trend-up">
+                <i class="fas fa-arrow-up"></i>
+                <span>+8.3%</span>
+            </div>
+        </div>
+
+        <!-- Customers Card -->
+        <div class="stat-card">
+            <div class="stat-header">
+                <h6 class="stat-title">Khách hàng</h6>
+                <div class="stat-icon icon-customer">
+                    <i class="fas fa-users"></i>
+                </div>
+            </div>
+            <div class="stat-value">
+                @Model.Stats.TongKhachHang
+            </div>
+            <div class="stat-trend trend-up">
+                <i class="fas fa-arrow-up"></i>
+                <span>+5.2%</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Activity Section -->
+    <div class="activity-section">
+        <div class="section-header">
+            <h3>
+                <i class="fas fa-clock me-2" style="color: #6c63ff;"></i>
+                Hoạt động gần đây
+            </h3>
+            <a href="/Admin/Orders" class="section-link">
+                Xem tất cả <i class="fas fa-arrow-right ms-1"></i>
+            </a>
+        </div>
+
+        <div class="activity-grid">
+            <!-- Recent Orders -->
+            <div class="activity-card">
+                <div class="activity-title">
+                    <i class="fas fa-shopping-bag" style="color: #6c63ff;"></i>
+                    Đơn hàng mới
+                </div>
+               
+            </div>
+
+            <!-- Low Stock Products -->
+            <div class="activity-card">
+                <div class="activity-title">
+                    <i class="fas fa-exclamation-triangle" style="color: #ff9800;"></i>
+                    Sản phẩm sắp hết hàng
+                </div>
+                
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="quick-actions">
+        <a href="/Admin/Products/Create" class="action-btn">
+            <i class="fas fa-plus" style="color: #6c63ff;"></i>
+            Thêm sản phẩm
+        </a>
+        <a href="/Admin/Orders" class="action-btn">
+            <i class="fas fa-shopping-cart" style="color: #6c63ff;"></i>
+            Quản lý đơn hàng
+        </a>
+        <a href="/Admin/Categories" class="action-btn">
+            <i class="fas fa-tags" style="color: #6c63ff;"></i>
+            Quản lý danh mục
+        </a>
+        <a href="/Admin/Reports" class="action-btn">
+            <i class="fas fa-chart-line" style="color: #6c63ff;"></i>
+            Xem báo cáo
+        </a>
+    </div>
+</div>
+
+<script>
+    // Optional: Auto-refresh data every 30 seconds
+    let autoRefresh = true;
+    let refreshInterval;
+
+    function startAutoRefresh() {
+        if (refreshInterval) clearInterval(refreshInterval);
+        refreshInterval = setInterval(() => {
+            if (autoRefresh) {
+                refreshDashboard();
+            }
+        }, 30000);
+    }
+
+    function refreshDashboard() {
+        // Add loading effect
+        document.querySelectorAll('.stat-card').forEach(card => {
+            card.style.opacity = '0.6';
+        });
+
+        // Fetch updated data
+        fetch(window.location.href, {
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest'
+            }
+        })
+        .then(response => response.text())
+        .then(html => {
+            // Parse and update stats
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(html, 'text/html');
+
+            // Update stats values
+            const newStats = doc.querySelectorAll('.stat-value');
+            const currentStats = document.querySelectorAll('.stat-value');
+
+            newStats.forEach((newStat, index) => {
+                if (currentStats[index]) {
+                    currentStats[index].innerHTML = newStat.innerHTML;
+                }
+            });
+
+            // Remove loading effect
+            document.querySelectorAll('.stat-card').forEach(card => {
+                card.style.opacity = '1';
+            });
+        })
+        .catch(error => {
+            console.error('Error refreshing dashboard:', error);
+            document.querySelectorAll('.stat-card').forEach(card => {
+                card.style.opacity = '1';
+            });
+        });
+    }
+
+    // Start auto-refresh on page load
+    // startAutoRefresh();
+
+    // Optional: Stop auto-refresh when user leaves
+    window.addEventListener('beforeunload', () => {
+        if (refreshInterval) clearInterval(refreshInterval);
+    });
+</script>

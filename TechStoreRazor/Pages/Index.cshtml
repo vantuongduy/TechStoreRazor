@@ -1,0 +1,964 @@
+﻿
+@page
+@model TechStoreRazor.Pages.IndexModel
+@{
+    ViewData["Title"] = "Trang chủ - TechStore";
+}
+
+<style>
+    /* ============== RESET & GLOBAL ============== */
+    * {
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+        background: #f0f4f8;
+    }
+
+    /* ============== SIDEBAR ADS STYLES ============== */
+    .sidebar-ad {
+        position: fixed;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 160px;
+        z-index: 1000;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .sidebar-ad-left {
+        left: 20px;
+    }
+
+    .sidebar-ad-right {
+        right: 20px;
+    }
+
+    .sidebar-ad:hover {
+        transform: translateY(-50%) scale(1.05);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    .sidebar-ad img {
+        width: 100%;
+        border-radius: 16px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        transition: all 0.3s ease;
+    }
+
+    .sidebar-ad-content {
+        background: linear-gradient(135deg, #ff6b35, #ffb347);
+        border-radius: 16px;
+        padding: 1rem;
+        text-align: center;
+        color: white;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+    }
+
+        .sidebar-ad-content i {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .sidebar-ad-content h4 {
+            font-size: 1rem;
+            font-weight: 800;
+            margin: 0.5rem 0;
+        }
+
+        .sidebar-ad-content p {
+            font-size: 0.75rem;
+            margin: 0;
+            opacity: 0.9;
+        }
+
+        .sidebar-ad-content .btn-ad {
+            background: white;
+            color: #ff6b35;
+            border: none;
+            border-radius: 20px;
+            padding: 0.3rem 0.8rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+            .sidebar-ad-content .btn-ad:hover {
+                transform: scale(1.05);
+                box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            }
+
+    /* Close button for ads */
+    .ad-close {
+        position: absolute;
+        top: -10px;
+        right: -10px;
+        background: white;
+        border-radius: 50%;
+        width: 25px;
+        height: 25px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        transition: all 0.3s ease;
+        z-index: 1001;
+    }
+
+        .ad-close:hover {
+            background: #dc2626;
+            color: white;
+            transform: scale(1.1);
+        }
+
+    /* Responsive for sidebar ads */
+    @@media (max-width: 1400px) {
+        .sidebar-ad {
+            width: 140px;
+        }
+    }
+
+    @@media (max-width: 1200px) {
+        .sidebar-ad {
+            display: none;
+        }
+    }
+
+    /* ============== HERO SECTION ============== */
+    .hero-modern {
+        height: 580px;
+        margin-top: -20px;
+        position: relative;
+        overflow: hidden;
+        border-radius: 0 0 30px 30px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .hero-bg img {
+        width: 100%;
+        height: 580px;
+        object-fit: cover;
+        filter: brightness(0.7);
+    }
+
+    
+
+    .hero-content {
+        position: relative;
+        z-index: 3;
+    }
+
+    /* ============== CATEGORY SIDEBAR ============== */
+    .category-sidebar {
+        background: white;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        height: 100%;
+    }
+
+        .category-sidebar:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+        }
+
+    .category-header {
+        background: linear-gradient(135deg, #0B2B40, #1A4A5F);
+        color: white;
+        padding: 1.25rem 1.5rem;
+        font-size: 1.2rem;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .category-header::before {
+            content: '📂';
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2rem;
+            opacity: 0.2;
+        }
+
+    .category-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+        .category-list li {
+            border-bottom: 1px solid #eef2f6;
+            transition: all 0.3s ease;
+        }
+
+            .category-list li:last-child {
+                border-bottom: none;
+            }
+
+            .category-list li:hover {
+                background: #f8fafc;
+                transform: translateX(5px);
+            }
+
+    .category-link {
+        display: flex;
+        align-items: center;
+        padding: 1rem 1.5rem;
+        color: #334155;
+        text-decoration: none;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        position: relative;
+    }
+
+        .category-link::before {
+            content: '▸';
+            margin-right: 10px;
+            color: #ff6b35;
+            font-size: 0.8rem;
+            transition: transform 0.3s ease;
+        }
+
+        .category-link:hover {
+            color: #ff6b35;
+            padding-left: 2rem;
+        }
+
+            .category-link:hover::before {
+                transform: translateX(3px);
+            }
+
+    /* ============== MAIN BANNER ============== */
+    .main-banner {
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        height: 100%;
+        display: flex;
+        align-items: center;
+    }
+
+        .main-banner:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+        }
+
+    .banner-image {
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+    }
+
+    .main-banner:hover .banner-image {
+        transform: scale(1.05);
+    }
+
+    /* ============== PROMO BANNER ============== */
+    .promo-banner {
+        height: 280px;
+        border-radius: 20px;
+        overflow: hidden;
+        position: relative;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+        .promo-banner:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .promo-banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .promo-banner:hover img {
+            transform: scale(1.1);
+        }
+
+    .promo-content {
+        position: absolute;
+        bottom: 30px;
+        left: 30px;
+        z-index: 2;
+        color: white;
+        text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+
+        .promo-content .badge {
+            font-size: 0.85rem;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+            display: inline-block;
+        }
+
+        .promo-content h3 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+    /* ============== SECTION TITLE ============== */
+    .section-wrapper {
+        margin: 3rem 0;
+        padding: 2rem 0;
+        border-radius: 30px;
+        transition: all 0.3s ease;
+    }
+
+        .section-wrapper:nth-child(even) {
+            background: linear-gradient(135deg, #ffffff, #f8fafc);
+        }
+
+        .section-wrapper:nth-child(odd) {
+            background: linear-gradient(135deg, #f8fafc, #ffffff);
+        }
+
+    .section-title {
+        font-weight: 800;
+        font-size: 2rem;
+        position: relative;
+        display: inline-block;
+        margin-bottom: 2rem;
+        color: #0B2B40;
+        letter-spacing: -0.5px;
+    }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #ff6b35, #ffb347);
+            border-radius: 2px;
+        }
+
+    /* ============== PRODUCT CARD MODERN ============== */
+    .product-card {
+        border: none;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        height: 100%;
+        background: white;
+        position: relative;
+    }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(255, 107, 53, 0.15);
+        }
+
+    .product-badge {
+        position: absolute;
+        top: 15px;
+        left: 15px;
+        z-index: 2;
+        background: #ff6b35;
+        color: white;
+        padding: 5px 12px;
+        border-radius: 30px;
+        font-size: 0.7rem;
+        font-weight: 700;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+        .product-badge.hot {
+            background: #dc2626;
+        }
+
+        .product-badge.new {
+            background: #10b981;
+        }
+
+    .product-thumb {
+        height: 240px;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+        width: 100%;
+    }
+
+    .product-card:hover .product-thumb {
+        transform: scale(1.08);
+    }
+
+    .product-card .card-body {
+        padding: 1.25rem;
+    }
+
+    .product-brand {
+        font-size: 0.7rem;
+        color: #ff6b35;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 0.5rem;
+    }
+
+    .product-card .card-title {
+        font-size: 1rem;
+        font-weight: 700;
+        line-height: 1.4;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        color: #1e293b;
+        margin-bottom: 0.75rem;
+        height: 2.8rem;
+    }
+
+    .product-price {
+        font-size: 1.3rem;
+        font-weight: 800;
+        color: #dc2626;
+        margin: 0.75rem 0;
+    }
+
+        .product-price small {
+            font-size: 0.75rem;
+            font-weight: 400;
+            color: #94a3b8;
+            text-decoration: line-through;
+            margin-left: 0.5rem;
+        }
+
+    .product-category {
+        font-size: 0.7rem;
+        color: #64748b;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .btn-detail {
+        background: linear-gradient(135deg, #0B2B40, #1A4A5F);
+        border: none;
+        border-radius: 12px;
+        padding: 0.6rem 1rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        width: 100%;
+        color: white;
+        text-decoration: none;
+        display: inline-block;
+        text-align: center;
+    }
+
+        .btn-detail:hover {
+            background: linear-gradient(135deg, #ff6b35, #ffb347);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 107, 53, 0.3);
+            color: white;
+        }
+
+    /* ============== NEWSLETTER ============== */
+    .newsletter-section {
+        background: linear-gradient(135deg, #0B2B40, #1A4A5F);
+        border-radius: 30px;
+        padding: 3rem;
+        margin: 3rem 0;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+        .newsletter-section h3 {
+            font-size: 2rem;
+            font-weight: 800;
+        }
+
+    /* ============== MAIN CONTENT WRAPPER ============== */
+    .main-content-wrapper {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    /* ============== RESPONSIVE ============== */
+    @@media (max-width: 992px) {
+        .hero-modern {
+            height: 460px;
+        }
+
+            .hero-modern .hero-bg img {
+                height: 460px;
+            }
+
+        .promo-banner {
+            height: 240px;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+        }
+
+        .category-sidebar {
+            margin-bottom: 1.5rem;
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .promo-content h3 {
+            font-size: 1.2rem;
+        }
+
+        .promo-content .badge {
+            font-size: 0.7rem;
+            padding: 4px 10px;
+        }
+
+        .newsletter-section h3 {
+            font-size: 1.3rem;
+        }
+    }
+
+    /* ============== ANIMATIONS ============== */
+    @@keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .section-wrapper {
+        animation: fadeInUp 0.6s ease-out;
+    }
+
+    @@keyframes slideInLeft {
+        from {
+            opacity: 0;
+            transform: translateX(-50px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    @@keyframes slideInRight {
+        from {
+            opacity: 0;
+            transform: translateX(50px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    .sidebar-ad-left {
+        animation: slideInLeft 0.6s ease-out;
+    }
+
+    .sidebar-ad-right {
+        animation: slideInRight 0.6s ease-out;
+    }
+</style>
+
+<!-- ==================== SIDEBAR ADS LEFT & RIGHT ==================== -->
+<!-- Left Sidebar Ad -->
+<div class="sidebar-ad sidebar-ad-left" id="leftAd">
+    <div class="ad-close" onclick="closeAd('leftAd')">
+        <i class="fas fa-times"></i>
+    </div>
+    <div class="sidebar-ad-content">
+        <i class="fas fa-gem"></i>
+        <h4>Ưu đãi đặc biệt</h4>
+        <p>Giảm 20% cho đơn hàng đầu tiên</p>
+        <a asp-page="/Shop" class="btn-ad">Mua ngay →</a>
+    </div>
+</div>
+
+<!-- Right Sidebar Ad -->
+<div class="sidebar-ad sidebar-ad-right" id="rightAd">
+    <div class="ad-close" onclick="closeAd('rightAd')">
+        <i class="fas fa-times"></i>
+    </div>
+    <div class="sidebar-ad-content">
+        <i class="fas fa-headset"></i>
+        <h4>Hỗ trợ 24/7</h4>
+        <p>Gọi ngay: 1900 1234</p>
+        <a href="tel:19001234" class="btn-ad">Gọi ngay →</a>
+    </div>
+</div>
+
+<!-- ==================== HERO SECTION ==================== -->
+<section class="hero-modern text-white">
+    <div class="hero-bg">
+        <img src="https://lh3.googleusercontent.com/Fb6IOt3IFz2hEMTmaiTFIX5ynyrdFqL7Ix7hf2eLc5LnLI5scKfHSJKqVWCuJAjWcJA0Zcy8lXy3t5a826J4LFkKHl79ZWtB=rw-w1920-h600" alt="TechStore Hero" />
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="container h-100 d-flex align-items-center hero-content">
+        <div class="row justify-content-center text-center">
+            <div class="col-lg-8">
+                <h1 class="display-4 fw-bold mb-3">Công Nghệ Tương Lai<br>Ngay Hôm Nay</h1>
+                <p class="lead mb-4 fs-5">Hệ thống quản lý & bán hàng thiết bị công nghệ hiện đại với Razor Pages + Oracle</p>
+                <a asp-page="/Shop" class="btn btn-light btn-lg px-5 py-3 fw-semibold shadow-lg">
+                    <i class="fas fa-cart-shopping me-2"></i> Khám phá sản phẩm
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== MAIN CONTENT ==================== -->
+<div class="main-content-wrapper">
+    <!-- SIDEBAR + MAIN BANNER -->
+    <div class="container-fluid px-0 my-5">
+        <div class="row g-4 align-items-stretch">
+            <!-- SIDEBAR DANH MỤC -->
+            <div class="col-lg-3">
+                <div class="category-sidebar">
+                    <div class="category-header">
+                        <i class="fas fa-list-ul me-2"></i> Danh mục sản phẩm
+                    </div>
+                    <ul class="category-list">
+                        <li>
+                            <a asp-page="/Shop" class="category-link">Tất cả sản phẩm</a>
+                        </li>
+                        @foreach (var cat in Model.Categories)
+                        {
+                            <li>
+                                <a asp-page="/Shop" asp-route-categoryId="@cat.MaDanhMuc" class="category-link">
+                                    @cat.TenDanhMuc
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+
+            <!-- BANNER CHÍNH -->
+            <div class="col-lg-9">
+                <div class="main-banner">
+                    <img src="https://upcontent.vn/wp-content/uploads/2024/07/mau-banner-cong-nghe-4.jpg"
+                         alt="Banner TechStore" class="img-fluid w-100 banner-image" />
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PROMO BANNERS -->
+    <div class="container-fluid px-0 my-5">
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="promo-banner">
+                    <img src="https://images.unsplash.com/photo-1593642702821-c8da6771f0c6?w=800&h=600&fit=crop" alt="Laptop Banner" />
+                    <div class="promo-content">
+                        <span class="badge bg-danger"><i class="fas fa-fire me-1"></i> GIẢM ĐẾN 35%</span>
+                        <h3 class="mb-2">Laptop Gaming & Văn Phòng</h3>
+                        <p class="mb-3 text-white-50">Hiệu năng mạnh – Thiết kế thời thượng</p>
+                        <a asp-page="/Shop" class="btn btn-light fw-semibold rounded-pill px-4">
+                            Mua ngay <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="promo-banner">
+                    <img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=800&h=600&fit=crop" alt="Phone Banner" />
+                    <div class="promo-content">
+                        <span class="badge bg-primary"><i class="fas fa-star me-1"></i> FLAGSHIP 2026</span>
+                        <h3 class="mb-2">Điện thoại cao cấp</h3>
+                        <p class="mb-3 text-white-50">Trải nghiệm đỉnh cao – Công nghệ mới nhất</p>
+                        <a asp-page="/Shop" class="btn btn-light fw-semibold rounded-pill px-4">
+                            Xem ngay <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SẢN PHẨM NỔI BẬT -->
+    <div class="section-wrapper">
+        <div class="container-fluid px-0">
+            <h2 class="section-title">⭐ Sản phẩm nổi bật</h2>
+            <div class="row g-4">
+                @foreach (var item in Model.FeaturedProducts)
+                {
+                    <partial name="_ProductCard" model="item" />
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- TOP 5 SẢN PHẨM CAO CẤP -->
+    <div class="section-wrapper">
+        <div class="container-fluid px-0">
+            <h2 class="section-title">💎 Top 5 sản phẩm cao cấp</h2>
+            <div class="row g-4">
+                @foreach (var item in Model.Top5Products)
+                {
+                    <partial name="_ProductCard" model="item" />
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- LAPTOP -->
+    <div class="section-wrapper">
+        <div class="container-fluid px-0">
+            <h2 class="section-title">💻 Laptop cao cấp</h2>
+            <div class="row g-4">
+                @foreach (var item in Model.Laptop)
+                {
+                    <partial name="_ProductCard" model="item" />
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- ĐIỆN THOẠI -->
+    <div class="section-wrapper">
+        <div class="container-fluid px-0">
+            <h2 class="section-title">📱 Điện thoại thông minh</h2>
+            <div class="row g-4">
+                @foreach (var item in Model.DienThoai)
+                {
+                    <partial name="_ProductCard" model="item" />
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- MÀN HÌNH -->
+    <div class="section-wrapper">
+        <div class="container-fluid px-0">
+            <h2 class="section-title">🖥️ Màn hình chuyên nghiệp</h2>
+            <div class="row g-4">
+                @foreach (var item in Model.ManHinh)
+                {
+                    <partial name="_ProductCard" model="item" />
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- LINH KIỆN -->
+    <div class="section-wrapper">
+        <div class="container-fluid px-0">
+            <h2 class="section-title">⚙️ Linh kiện máy tính</h2>
+            <div class="row g-4">
+                @foreach (var item in Model.LinhKien)
+                {
+                    <partial name="_ProductCard" model="item" />
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- NEWSLETTER -->
+    <div class="newsletter-section">
+        <h3 class="fw-bold text-white mb-3">
+            <i class="fas fa-envelope-open-text me-2"></i> Nhận ưu đãi độc quyền
+        </h3>
+        <p class="text-white-50 mb-4">Đăng ký nhận bản tin để cập nhật sản phẩm mới và voucher giảm giá</p>
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="input-group">
+                    <input type="email" class="form-control form-control-lg rounded-start-pill" placeholder="Email của bạn">
+                    <button class="btn btn-warning rounded-end-pill px-4 fw-semibold" type="button">
+                        Đăng ký <i class="fas fa-paper-plane ms-2"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Script for closing ads -->
+<script>
+    // Chỉ đóng khi người dùng nhấn nút X
+     window.closeAd = function(adId) {
+         const ad = document.getElementById(adId);
+         if (ad) {
+             ad.style.opacity = '0';
+             ad.style.transition = '0.3s';
+             setTimeout(() => {
+                 ad.style.display = 'none';
+             }, 300);
+         }
+     }
+</script>
+@if (!string.IsNullOrEmpty(Model.SuccessMessage))
+{
+    <div class="toast-notification success" role="alert" id="successToast">
+        <div class="toast-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+        </div>
+        <div class="toast-content">
+            <strong>Thành công!</strong>
+            <p>@Model.SuccessMessage</p>
+        </div>
+        <button type="button" class="toast-close" onclick="this.closest('.toast-notification').remove()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </button>
+    </div>
+}
+
+<style>
+    .toast-notification {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        background: white;
+        padding: 16px 20px;
+        border-radius: 16px;
+        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+        backdrop-filter: blur(10px);
+        background: rgba(255, 255, 255, 0.95);
+        border: 1px solid rgba(0, 0, 0, 0.05);
+        min-width: 320px;
+        max-width: 420px;
+        z-index: 1050;
+        animation: slideInRight 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+
+        .toast-notification.success {
+            border-left: 4px solid #10b981;
+            background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
+        }
+
+    .toast-icon {
+        flex-shrink: 0;
+        color: #10b981;
+        background: rgba(16, 185, 129, 0.1);
+        border-radius: 999px;
+        padding: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .toast-content {
+        flex: 1;
+    }
+
+        .toast-content strong {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #065f46;
+            margin-bottom: 4px;
+        }
+
+        .toast-content p {
+            margin: 0;
+            font-size: 14px;
+            color: #047857;
+            line-height: 1.4;
+        }
+
+    .toast-close {
+        flex-shrink: 0;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        padding: 4px;
+        border-radius: 8px;
+        color: #6b7280;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s ease;
+    }
+
+        .toast-close:hover {
+            background: rgba(0, 0, 0, 0.05);
+            color: #1f2937;
+        }
+
+    
+
+    {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+
+    }
+
+    /* Tự động ẩn sau 5 giây (tùy chọn) */
+   
+
+    {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    to {
+        opacity: 0;
+        visibility: hidden;
+        transform: translateX(100%);
+    }
+
+    }
+
+    /* Nếu muốn tự động ẩn, thêm class này bằng JS sau khi hiển thị */
+    .toast-notification.hide {
+        animation: fadeOut 0.3s ease forwards;
+    }
+
+    /* Responsive */
+    @@media (max-width: 640px) {
+        .toast-notification {
+            left: 16px;
+            right: 16px;
+            min-width: auto;
+            max-width: none;
+        }
+    }
+</style>
+
+<script>
+    // Tự động ẩn sau 5 giây (nếu muốn)
+    document.addEventListener('DOMContentLoaded', function() {
+        const toast = document.getElementById('successToast');
+        if (toast) {
+            setTimeout(() => {
+                toast.style.animation = 'fadeOut 0.3s ease forwards';
+                setTimeout(() => toast.remove(), 300);
+            }, 5000);
+        }
+    });
+</script>

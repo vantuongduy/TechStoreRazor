@@ -1,0 +1,303 @@
+﻿@page
+@model TechStoreRazor.Pages.Admin.OrdersModel
+@{
+    Layout = "/Pages/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Quản lý đơn hàng";
+}
+
+<style>
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 24px;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+    .page-header h2 {
+        font-size: 24px;
+        font-weight: 600;
+        color: #1a1a2e;
+        margin: 0;
+    }
+
+    .filter-group {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+    }
+
+    .filter-select {
+        padding: 8px 16px;
+        border: 1px solid #e0e0e0;
+        border-radius: 10px;
+        font-size: 14px;
+        background: white;
+        cursor: pointer;
+    }
+
+    .table-container {
+        background: white;
+        border-radius: 20px;
+        overflow-x: auto;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .data-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 900px;
+    }
+
+    .data-table thead {
+        background: linear-gradient(135deg, #f8f9fa 0%, #f1f3f5 100%);
+    }
+
+    .data-table th {
+        padding: 16px 20px;
+        text-align: left;
+        font-weight: 600;
+        font-size: 14px;
+        color: #495057;
+        border-bottom: 2px solid #e9ecef;
+    }
+
+    .data-table td {
+        padding: 14px 20px;
+        font-size: 14px;
+        color: #212529;
+        border-bottom: 1px solid #f0f2f5;
+    }
+
+    .data-table tbody tr {
+        transition: all 0.2s ease;
+    }
+
+    .data-table tbody tr:hover {
+        background: #f8f9fa;
+    }
+
+    .badge-id {
+        background: #e9ecef;
+        color: #495057;
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 500;
+        display: inline-block;
+    }
+
+    .total-price {
+        font-weight: 700;
+        color: #2e7d32;
+    }
+
+    .status-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .status-MOI {
+        background: #fff3e0;
+        color: #e65100;
+    }
+
+    .status-DA_THANH_TOAN {
+        background: #e8f5e9;
+        color: #2e7d32;
+    }
+
+    .status-DA_HUY {
+        background: #ffebee;
+        color: #c62828;
+    }
+
+    .status-form {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+    }
+
+    .status-select {
+        padding: 6px 10px;
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        font-size: 12px;
+        background: white;
+        cursor: pointer;
+    }
+
+    .btn-save {
+        background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+        color: white;
+        border: none;
+        padding: 6px 12px;
+        border-radius: 8px;
+        font-size: 11px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .btn-save:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 8px rgba(76, 175, 80, 0.3);
+    }
+
+    .btn-view {
+        background: linear-gradient(135deg, #2196f3 0%, #1976d2 100%);
+        color: white;
+        border: none;
+        padding: 6px 14px;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .btn-view:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(33, 150, 243, 0.3);
+        color: white;
+    }
+
+    .empty-row td {
+        padding: 60px 20px;
+        text-align: center;
+        color: #6c757d;
+    }
+
+    .empty-icon {
+        font-size: 48px;
+        margin-bottom: 16px;
+        opacity: 0.5;
+    }
+</style>
+
+<div class="page-header">
+    <h2>
+        <i class="fas fa-shopping-cart me-2" style="color: #6c63ff;"></i>
+        Quản lý đơn hàng
+    </h2>
+    <div class="filter-group">
+        <select class="filter-select" id="statusFilter" onchange="filterByStatus()">
+            <option value="">Tất cả trạng thái</option>
+            <option value="MOI">Mới</option>
+            <option value="DA_THANH_TOAN">Đã thanh toán</option>
+            <option value="DA_HUY">Đã hủy</option>
+        </select>
+    </div>
+</div>
+
+<div class="table-container">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Mã đơn</th>
+                <th>Khách hàng</th>
+                <th>Ngày đặt</th>
+                <th>Tổng tiền</th>
+                <th>Trạng thái</th>
+                <th>Cập nhật</th>
+                <th>Thao tác</th>
+            </tr>
+        </thead>
+        <tbody id="ordersTableBody">
+            @if (Model.Items != null && Model.Items.Any())
+            {
+                @foreach (var item in Model.Items)
+                {
+                    <tr class="order-row" data-status="@item.TrangThai">
+                        <td>
+                            <span class="badge-id">#@item.MaDH</span>
+                        </td>
+                        <td>
+                            <strong>@item.TenKH</strong>
+                        </td>
+                        <td>@item.NgayDat.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td>
+                            <span class="total-price">@item.TongTien.ToString("N0")₫</span>
+                        </td>
+                        <td>
+                            @if (item.TrangThai == "MOI")
+                            {
+                                <span class="status-badge status-MOI">
+                                    <i class="fas fa-clock"></i> Mới
+                                </span>
+                            }
+                            else if (item.TrangThai == "DA_THANH_TOAN")
+                            {
+                                <span class="status-badge status-DA_THANH_TOAN">
+                                    <i class="fas fa-check-circle"></i> Đã thanh toán
+                                </span>
+                            }
+                            else if (item.TrangThai == "DA_HUY")
+                            {
+                                <span class="status-badge status-DA_HUY">
+                                    <i class="fas fa-times-circle"></i> Đã hủy
+                                </span>
+                            }
+                        </td>
+                        <td>
+                            <form method="post" asp-page-handler="UpdateStatus" class="status-form">
+                                <input type="hidden" name="maDH" value="@item.MaDH" />
+                                <select name="trangThai" class="status-select">
+                                    <!option value="MOI" @(item.TrangThai == "MOI" ? "selected" : "")>Mới</!option>
+                                    <!option value="DA_THANH_TOAN" @(item.TrangThai == "DA_THANH_TOAN" ? "selected" : "")>Đã thanh toán</!option>
+                                    <!option value="DA_HUY" @(item.TrangThai == "DA_HUY" ? "selected" : "")>Đã hủy</!option>
+                                </select>
+                                <button type="submit" class="btn-save">
+                                    <i class="fas fa-save"></i> Lưu
+                                </button>
+                            </form>
+                        </td>
+                        <td>
+                            <a asp-page="/Admin/OrderDetail" asp-route-id="@item.MaDH" class="btn-view">
+                                <i class="fas fa-eye"></i> Xem
+                            </a>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr class="empty-row">
+                    <td colspan="7">
+                        <div class="empty-icon">
+                            <i class="fas fa-shopping-bag"></i>
+                        </div>
+                        <div>Chưa có đơn hàng nào</div>
+                        <small>Đơn hàng sẽ xuất hiện khi khách đặt mua</small>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<script>
+    function filterByStatus() {
+        const filter = document.getElementById('statusFilter').value;
+        const rows = document.querySelectorAll('.order-row');
+        
+        rows.forEach(row => {
+            if (!filter || row.getAttribute('data-status') === filter) {
+                row.style.display = '';
+            } else {
+                row.style.display = 'none';
+            }
+        });
+    }
+</script>

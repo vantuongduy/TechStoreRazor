@@ -1,0 +1,465 @@
+﻿@page
+@model TechStoreRazor.Pages.CheckoutModel
+@{
+    ViewData["Title"] = "Thanh toán - TechStore";
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <!-- Bootstrap 5 CSS + Icons + Google Fonts -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f0f4fa 0%, #e9eef5 100%);
+            min-height: 100vh;
+            padding: 2rem 0;
+        }
+
+        .checkout-wrapper {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Breadcrumb modern */
+        .breadcrumb-custom {
+            background: transparent;
+            padding: 0;
+            margin-bottom: 1.5rem;
+        }
+
+            .breadcrumb-custom .breadcrumb-item a {
+                color: #0B2B40;
+                text-decoration: none;
+                font-weight: 500;
+            }
+
+            .breadcrumb-custom .breadcrumb-item.active {
+                color: #ffb347;
+                font-weight: 600;
+            }
+
+        /* Cards styling */
+        .checkout-card {
+            background: white;
+            border-radius: 1.5rem;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            border: none;
+            transition: transform 0.2s;
+        }
+
+        .card-header-custom {
+            background: linear-gradient(135deg, #0B2B40 0%, #1A4A5F 100%);
+            padding: 1.25rem 1.5rem;
+            border-bottom: none;
+        }
+
+            .card-header-custom h2, .card-header-custom h3 {
+                margin: 0;
+                font-weight: 700;
+                letter-spacing: -0.3px;
+            }
+
+                .card-header-custom h2 i, .card-header-custom h3 i {
+                    font-size: 1.5rem;
+                    vertical-align: middle;
+                }
+
+        /* Form styling */
+        .form-group-modern {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label-modern {
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+            .form-label-modern i {
+                color: #ffb347;
+                font-size: 1rem;
+            }
+
+        .form-control-modern {
+            border: 1.5px solid #e2e8f0;
+            border-radius: 1rem;
+            padding: 0.75rem 1rem;
+            transition: all 0.2s;
+            background: #fafcff;
+        }
+
+            .form-control-modern:focus {
+                border-color: #ffb347;
+                box-shadow: 0 0 0 3px rgba(255, 180, 71, 0.1);
+                outline: none;
+            }
+
+        textarea.form-control-modern {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        /* Order summary styling */
+        .order-summary {
+            position: sticky;
+            top: 1rem;
+        }
+
+        .product-item-checkout {
+            transition: background 0.2s;
+            border-bottom: 1px solid #edf2f7;
+        }
+
+            .product-item-checkout:hover {
+                background: #fafcff;
+                transform: translateX(2px);
+            }
+
+        .product-img-checkout {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 1rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+
+        .product-name-checkout {
+            font-weight: 700;
+            color: #0f172a;
+            font-size: 0.95rem;
+            line-height: 1.3;
+        }
+
+        .total-amount {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #dc2626;
+        }
+
+        /* Confirm button */
+        .btn-confirm {
+            background: linear-gradient(95deg, #0B2B40, #1f5e7a);
+            border: none;
+            padding: 1rem;
+            border-radius: 3rem;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all 0.2s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+            .btn-confirm:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 12px 20px rgba(11,43,64,0.3);
+                background: linear-gradient(95deg, #092232, #184f66);
+            }
+
+        /* Payment methods icons */
+        .payment-methods {
+            background: #f8fafc;
+            border-radius: 1rem;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+
+        /* Validation summary */
+        .validation-summary {
+            background: #fee2e2;
+            border-left: 4px solid #dc2626;
+            border-radius: 1rem;
+            padding: 0.75rem 1rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Responsive */
+        @@media (max-width: 768px) {
+            body {
+                padding: 1rem 0;
+            }
+
+            .order-summary {
+                position: static;
+                margin-top: 1.5rem;
+            }
+
+            .total-amount {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Empty cart warning */
+        .empty-cart-warning {
+            text-align: center;
+            padding: 3rem;
+        }
+
+        /* Divider */
+        .divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin: 1rem 0;
+        }
+
+            .divider::before, .divider::after {
+                content: '';
+                flex: 1;
+                border-bottom: 1px solid #e2e8f0;
+            }
+
+            .divider span {
+                padding: 0 1rem;
+                color: #94a3b8;
+                font-size: 0.8rem;
+            }
+    </style>
+</head>
+<body>
+
+    <div class="checkout-wrapper">
+        <!-- Breadcrumb navigation -->
+        <nav aria-label="breadcrumb" class="breadcrumb-custom">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-page="/Index"><i class="bi bi-house-door-fill me-1"></i>Trang chủ</a></li>
+                <li class="breadcrumb-item"><a asp-page="/Cart">Giỏ hàng</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Thanh toán</li>
+            </ol>
+        </nav>
+
+        <div class="row g-4">
+            <!-- LEFT COLUMN: Billing information form -->
+            <div class="col-lg-7">
+                <div class="checkout-card">
+                    <div class="card-header-custom">
+                        <h2 class="text-white">
+                            <i class="bi bi-person-check-fill me-2"></i> Thông tin nhận hàng
+                        </h2>
+                        <p class="text-white-50 small mt-1 mb-0">Vui lòng điền đầy đủ thông tin để chúng tôi giao hàng chính xác</p>
+                    </div>
+                    <div class="p-4 p-lg-5">
+                        <form method="post" id="checkoutForm">
+                            <!-- Validation summary area (if any server errors) -->
+                            <div asp-validation-summary="ModelOnly" class="validation-summary text-danger small"></div>
+
+                            <div class="form-group-modern">
+                                <label asp-for="Input.TenNguoiNhan" class="form-label-modern">
+                                    <i class="bi bi-person-badge"></i> Tên người nhận
+                                </label>
+                                <input asp-for="Input.TenNguoiNhan" class="form-control form-control-modern" placeholder="VD: Nguyễn Văn A" />
+                                <span asp-validation-for="Input.TenNguoiNhan" class="text-danger small"></span>
+                            </div>
+
+                            <div class="form-group-modern">
+                                <label asp-for="Input.SoDienThoai" class="form-label-modern">
+                                    <i class="bi bi-telephone-fill"></i> Số điện thoại
+                                </label>
+                                <input asp-for="Input.SoDienThoai" class="form-control form-control-modern" placeholder="0901 234 567" />
+                                <span asp-validation-for="Input.SoDienThoai" class="text-danger small"></span>
+                            </div>
+
+                            <div class="form-group-modern">
+                                <label asp-for="Input.DiaChiGiaoHang" class="form-label-modern">
+                                    <i class="bi bi-geo-alt-fill"></i> Địa chỉ giao hàng
+                                </label>
+                                <input asp-for="Input.DiaChiGiaoHang" class="form-control form-control-modern" placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/thành" />
+                                <span asp-validation-for="Input.DiaChiGiaoHang" class="text-danger small"></span>
+                            </div>
+
+                            <div class="form-group-modern">
+                                <label asp-for="Input.GhiChu" class="form-label-modern">
+                                    <i class="bi bi-pencil-square"></i> Ghi chú (tùy chọn)
+                                </label>
+                                <textarea asp-for="Input.GhiChu" class="form-control form-control-modern" placeholder="Yêu cầu giao hàng, thời gian nhận, v.v..."></textarea>
+                                <span asp-validation-for="Input.GhiChu" class="text-danger small"></span>
+                            </div>
+
+                            <!-- Additional delivery info (modern UX) -->
+                            <div class="payment-methods mt-3">
+                                <div class="d-flex align-items-center gap-3 flex-wrap">
+                                    <i class="bi bi-truck fs-4 text-secondary"></i>
+                                    <span class="small text-muted">Giao hàng nhanh toàn quốc</span>
+                                    <i class="bi bi-credit-card fs-4 text-secondary ms-auto"></i>
+                                    <span class="small text-muted">Thanh toán khi nhận hàng</span>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-confirm text-white w-100 mt-4">
+                                <i class="bi bi-check-circle-fill me-2"></i> Xác nhận đặt hàng
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN: Order summary with product list -->
+            <div class="col-lg-5">
+                <div class="order-summary">
+                    <div class="checkout-card">
+                        <div class="card-header-custom">
+                            <h3 class="text-white">
+                                <i class="bi bi-bag-check-fill me-2"></i> Đơn hàng của bạn
+                            </h3>
+                        </div>
+                        <div class="p-4">
+                            @if (Model.CartItems == null || !Model.CartItems.Any())
+                            {
+                                <div class="empty-cart-warning">
+                                    <i class="bi bi-cart-x fs-1 text-muted"></i>
+                                    <p class="mt-2 text-muted">Giỏ hàng đang trống</p>
+                                    <a asp-page="/Shop" class="btn btn-sm btn-outline-primary rounded-pill mt-2">Quay lại mua sắm</a>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="products-list mb-3" style="max-height: 400px; overflow-y: auto;">
+                                    @foreach (var item in Model.CartItems)
+                                    {
+                                        <div class="product-item-checkout d-flex align-items-center gap-3 py-3">
+                                            <img src="@item.HinhAnh"
+                                                 alt="@item.TenSP"
+                                                 class="product-img-checkout"
+                                                 onerror="this.src='https://placehold.co/400x400?text=No+Image'" />
+                                            <div class="flex-grow-1">
+                                                <div class="product-name-checkout">@item.TenSP</div>
+                                                <div class="text-muted small mt-1">
+                                                    <i class="bi bi-calculator-fill me-1"></i> Số lượng: <strong>@item.SoLuong</strong>
+                                                </div>
+                                                <div class="text-danger fw-bold mt-1">
+                                                    @item.ThanhTien.ToString("N0") <span class="small">VNĐ</span>
+                                                </div>
+                                            </div>
+                                            @* Optional badge for bulk discount simulation *@
+                                            @if (item.SoLuong >= 3)
+                                            {
+                                                <span class="badge bg-warning text-dark rounded-pill">Tiết kiệm 5%</span>
+                                            }
+                                        </div>
+                                    }
+                                </div>
+
+                                <div class="divider my-3">
+                                    <span>TỔNG KẾT</span>
+                                </div>
+
+                                <!-- Subtotal row -->
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="text-secondary">Tạm tính</span>
+                                    <span class="fw-semibold">@Model.Total.ToString("N0") ₫</span>
+                                </div>
+
+                                <!-- Shipping fee (free) -->
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="text-secondary">Phí vận chuyển</span>
+                                    <span class="text-success fw-semibold">Miễn phí</span>
+                                </div>
+
+                                <!-- Optional discount placeholder -->
+                                <div class="d-flex justify-content-between mb-3 pb-2 border-bottom">
+                                    <span class="text-secondary">Giảm giá</span>
+                                    <span class="text-muted">0 ₫</span>
+                                </div>
+
+                                <!-- Total amount -->
+                                <div class="d-flex justify-content-between align-items-center mt-2">
+                                    <span class="fw-bold fs-5">Tổng cộng</span>
+                                    <span class="total-amount">@Model.Total.ToString("N0") ₫</span>
+                                </div>
+                                <small class="text-muted d-block text-end mt-1">(Đã bao gồm VAT 10%)</small>
+
+                                <!-- Support info -->
+                                <div class="alert alert-light mt-4 p-3 rounded-3 border-0 bg-light">
+                                    <div class="d-flex gap-2 align-items-center">
+                                        <i class="bi bi-info-circle-fill text-primary"></i>
+                                        <small class="text-secondary">
+                                            Chúng tôi sẽ liên hệ xác nhận đơn hàng trong vòng 30 phút.
+                                            Thanh toán khi nhận hàng (COD) hoặc chuyển khoản.
+                                        </small>
+                                    </div>
+                                </div>
+
+                                <!-- Trust badges -->
+                                <div class="d-flex justify-content-around mt-3 pt-2">
+                                    <div class="text-center">
+                                        <i class="bi bi-arrow-repeat text-primary fs-5"></i>
+                                        <div class="small text-muted">Đổi trả 30 ngày</div>
+                                    </div>
+                                    <div class="text-center">
+                                        <i class="bi bi-shield-check text-success fs-5"></i>
+                                        <div class="small text-muted">Hàng chính hãng</div>
+                                    </div>
+                                    <div class="text-center">
+                                        <i class="bi bi-headset text-info fs-5"></i>
+                                        <div class="small text-muted">Hỗ trợ 24/7</div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Back to cart link (optional) -->
+        <div class="text-center mt-4">
+            <a asp-page="/Cart" class="text-decoration-none small text-secondary">
+                <i class="bi bi-chevron-left"></i> Quay lại giỏ hàng
+            </a>
+            <span class="mx-2 text-muted">|</span>
+            <a asp-page="/Shop" class="text-decoration-none small text-secondary">
+                Tiếp tục mua sắm <i class="bi bi-chevron-right"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Client-side validation enhancements (optional but smooth) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/3.2.12/jquery.validate.unobtrusive.min.js"></script>
+
+    <script>
+        // Additional UI enhancement: auto format phone number (just for demo)
+        const phoneInput = document.querySelector('input[id="Input_SoDienThoai"]');
+        if(phoneInput) {
+            phoneInput.addEventListener('input', function(e) {
+                let val = e.target.value.replace(/[^0-9]/g, '');
+                if(val.length > 10) val = val.slice(0,10);
+                if(val.length >= 4 && val.length <= 7) {
+                    val = val.replace(/(\d{4})(\d{0,3})/, '$1 $2');
+                } else if(val.length > 7) {
+                    val = val.replace(/(\d{4})(\d{3})(\d{0,4})/, '$1 $2 $3');
+                }
+                e.target.value = val.trim();
+            });
+        }
+
+        // Add a small ripple effect on form submit
+        const form = document.getElementById('checkoutForm');
+        if(form) {
+            form.addEventListener('submit', function() {
+                const btn = form.querySelector('button[type="submit"]');
+                if(btn) {
+                    btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span> Đang xử lý...';
+                    btn.disabled = true;
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>

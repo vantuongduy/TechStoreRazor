@@ -1,0 +1,32 @@
+﻿@page
+@model TechStoreRazor.Pages.Admin.ReviewsModel
+@{
+    Layout = "/Pages/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Đánh giá";
+}
+
+<h2>Quản lý đánh giá</h2>
+
+<table class="table table-bordered bg-white">
+    <thead>
+        <tr>
+            <th>Mã</th>
+            <th>Mã SP</th>
+            <th>Số sao</th>
+            <th>Nội dung</th>
+            <th>Ngày</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Items)
+        {
+            <tr>
+                <td>@item.MaDanhGia</td>
+                <td>@item.MaSP</td>
+                <td>@item.SoSao</td>
+                <td>@item.NoiDung</td>
+                <td>@item.NgayDanhGia.ToString("dd/MM/yyyy")</td>
+            </tr>
+        }
+    </tbody>
+</table>

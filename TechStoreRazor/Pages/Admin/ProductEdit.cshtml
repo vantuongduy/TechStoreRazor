@@ -1,0 +1,62 @@
+﻿@page "{id}"
+@model TechStoreRazor.Pages.Admin.ProductEditModel
+@{
+    Layout = "/Pages/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Sửa sản phẩm";
+}
+
+<h2 class="mb-4">Sửa sản phẩm</h2>
+
+<div class="bg-white p-4 rounded shadow-sm">
+    <form method="post">
+        <input type="hidden" asp-for="Input.MaSP" />
+
+        <div class="mb-3">
+            <label class="form-label">Tên sản phẩm</label>
+            <input asp-for="Input.TenSP" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Giá</label>
+            <input asp-for="Input.Gia" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Số lượng tồn</label>
+            <input asp-for="Input.SoLuongTon" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Thương hiệu</label>
+            <input asp-for="Input.ThuongHieu" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Danh mục</label>
+            <select asp-for="Input.MaDanhMuc" asp-items="Model.CategoryOptions" class="form-select">
+                <option value="">-- Chọn danh mục --</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Nhà cung cấp</label>
+            <select asp-for="Input.MaNCC" asp-items="Model.SupplierOptions" class="form-select">
+                <option value="">-- Chọn nhà cung cấp --</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Đường dẫn hình ảnh</label>
+            <input asp-for="Input.HinhAnh" class="form-control" placeholder="/images/products/ten-anh.jpg" />
+            <div class="form-text">Ví dụ: /images/products/2.jpg</div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Xem trước ảnh hiện tại</label><br />
+            <img src="@Model.Input.HinhAnh" alt="preview" style="width:160px;height:160px;object-fit:cover;border-radius:12px;border:1px solid #ddd;" />
+        </div>
+
+        <button type="submit" class="btn btn-primary">Lưu thay đổi</button>
+        <a asp-page="/Admin/Products" class="btn btn-secondary ms-2">Quay lại</a>
+    </form>
+</div>

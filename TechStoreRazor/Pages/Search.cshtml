@@ -1,0 +1,23 @@
+﻿@page
+@model TechStoreRazor.Pages.SearchModel
+@{
+    ViewData["Title"] = "Tìm kiếm";
+}
+
+<h2>Tìm kiếm sản phẩm</h2>
+
+<form method="get" class="row g-3 mb-4">
+    <div class="col-md-6">
+        <input asp-for="Keyword" class="form-control" placeholder="Nhập tên sản phẩm..." />
+    </div>
+    <div class="col-md-2">
+        <button class="btn btn-primary w-100">Tìm</button>
+    </div>
+</form>
+
+<div class="row">
+    @foreach (var item in Model.Items)
+    {
+        <partial name="_ProductCard" model="item" />
+    }
+</div>

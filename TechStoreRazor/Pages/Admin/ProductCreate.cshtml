@@ -1,0 +1,50 @@
+﻿@page
+@model TechStoreRazor.Pages.Admin.ProductCreateModel
+@{
+    Layout = "/Pages/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Thêm sản phẩm";
+}
+
+<h2>Thêm sản phẩm</h2>
+
+<form method="post" class="bg-white p-4 rounded shadow-sm">
+    <div class="mb-3">
+        <label>Tên sản phẩm</label>
+        <input asp-for="Input.TenSP" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Giá</label>
+        <input asp-for="Input.Gia" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Số lượng tồn</label>
+        <input asp-for="Input.SoLuongTon" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Thương hiệu</label>
+        <input asp-for="Input.ThuongHieu" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Danh mục</label>
+        <select asp-for="Input.MaDanhMuc" asp-items="Model.CategoryOptions" class="form-select">
+            <option value="">-- Chọn danh mục --</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Nhà cung cấp</label>
+        <select asp-for="Input.MaNCC" asp-items="Model.SupplierOptions" class="form-select">
+            <option value="">-- Chọn nhà cung cấp --</option>
+        </select>
+    </div>
+    <div class="mb-3">
+        <label>Đường dẫn hình ảnh</label>
+        <input asp-for="Input.HinhAnh" class="form-control" placeholder="/images/products/ten-file.jpg" />
+    </div>
+
+    <button type="submit" class="btn btn-success">Lưu</button>
+</form>

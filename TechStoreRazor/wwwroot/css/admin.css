@@ -1,0 +1,33 @@
+﻿body {
+    margin: 0;
+    background: #f4f6f9;
+    font-family: Arial, sans-serif;
+}
+
+.admin-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+.admin-sidebar {
+    width: 240px;
+    background: #111827;
+    color: white;
+    padding: 24px;
+}
+
+    .admin-sidebar a {
+        display: block;
+        color: #d1d5db;
+        padding: 10px 0;
+        text-decoration: none;
+    }
+
+        .admin-sidebar a:hover {
+            color: white;
+        }
+
+.admin-content {
+    flex: 1;
+    padding: 24px;
+}

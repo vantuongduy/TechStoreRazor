@@ -1,0 +1,25 @@
+﻿@page "{id}"
+@model TechStoreRazor.Pages.ProductDetailModel
+@{
+    ViewData["Title"] = "Chi tiết sản phẩm";
+}
+
+@if (Model.Product != null)
+{
+    <div class="row">
+        <div class="col-md-5">
+            <img src="@Model.Product.HinhAnh" class="img-fluid rounded" />
+        </div>
+        <div class="col-md-7">
+            <h2>@Model.Product.TenSP</h2>
+            <p>Thương hiệu: @Model.Product.ThuongHieu</p>
+            <p>Danh mục: @Model.Product.TenDanhMuc</p>
+            <h3 class="text-danger">@Model.Product.Gia.ToString("N0") VNĐ</h3>
+
+            <form method="post">
+                <input type="hidden" asp-for="Product.MaSP" />
+                <button type="submit" class="btn btn-primary">Thêm vào giỏ</button>
+            </form>
+        </div>
+    </div>
+}

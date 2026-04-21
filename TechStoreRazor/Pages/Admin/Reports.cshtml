@@ -1,0 +1,12 @@
+﻿@page
+@model TechStoreRazor.Pages.Admin.ReportsModel
+@{
+    Layout = "/Pages/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Báo cáo";
+}
+
+<h2>Báo cáo thống kê</h2>
+<div class="card p-4 bg-white shadow-sm">
+    <h4>Tổng doanh thu hiện tại</h4>
+    <h2 class="text-success">@Model.Stats.TongDoanhThu.ToString("N0") VNĐ</h2>
+</div>

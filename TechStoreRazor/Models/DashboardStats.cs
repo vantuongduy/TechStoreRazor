@@ -1,0 +1,9 @@
+﻿namespace TechStoreRazor.Models;
+
+public class DashboardStats
+{
+    public decimal TongDoanhThu { get; set; }
+    public int TongSanPham { get; set; }
+    public int TongDonHang { get; set; }
+    public int TongKhachHang { get; set; }
+}
